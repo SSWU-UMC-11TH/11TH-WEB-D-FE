@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { SearchPage } from "../pages/movies/search-page.tsx";
+import { SearchPage } from "../screens/movies/search-page.tsx";
 
 
 export const Route = createFileRoute("/search")({
