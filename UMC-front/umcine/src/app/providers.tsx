@@ -10,6 +10,7 @@ import {
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 import { useAuthStore } from "../stores/auth-store";
+import { useBookmarkStore } from "../stores/bookmark-store";
 
 const ONE_MINUTE = 60 * 1000;
 
@@ -29,9 +30,10 @@ export default function Providers({
       }),
   );
 
-  // 브라우저에서 인증 정보 복원
+  // 브라우저에서 인증 정보 및 북마크 정보 복원
   useEffect(() => {
     void useAuthStore.persist.rehydrate();
+    void useBookmarkStore.persist.rehydrate();
   }, []);
 
   return (

@@ -8,6 +8,8 @@ import {
   persist,
 } from "zustand/middleware";
 
+import { browserStorage } from "../utils/browser-storage";
+
 interface AuthStore {
   accessToken: string | null;
   hasHydrated: boolean;
@@ -34,7 +36,7 @@ export const useAuthStore = create<AuthStore>()(
     {
       name: "umcine-auth-store",
 
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => browserStorage),
 
       skipHydration: true,
 
@@ -42,9 +44,15 @@ export const useAuthStore = create<AuthStore>()(
         accessToken: state.accessToken,
       }),
 
-      onRehydrateStorage: (state) => {
-        return () => {
-          state.setHasHydrated(true);
+      onRehydrateStorage: () => {
+        return (_state, error) => {
+          if (error) {
+            console.error("인증 정보 복원 실패", error);
+          }
+
+          useAuthStore.setState({
+            hasHydrated: true,
+          });
         };
       },
     },

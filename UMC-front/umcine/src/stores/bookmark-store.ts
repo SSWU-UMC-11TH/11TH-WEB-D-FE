@@ -1,7 +1,11 @@
 // src/stores/bookmark-store.ts
 
+"use client";
+
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+
+import { browserStorage } from "../utils/browser-storage";
 
 interface BookmarkStore {
   bookmarkedMovieIds: number[];
@@ -12,6 +16,7 @@ export const useBookmarkStore = create<BookmarkStore>()(
   persist(
     (set) => ({
       bookmarkedMovieIds: [],
+
       toggleBookmark: (movieId) =>
         set((state) => ({
           bookmarkedMovieIds: state.bookmarkedMovieIds.includes(movieId)
@@ -21,7 +26,11 @@ export const useBookmarkStore = create<BookmarkStore>()(
     }),
     {
       name: "umcine-bookmark-store",
-      storage: createJSONStorage(() => localStorage),
+
+      storage: createJSONStorage(() => browserStorage),
+
+      skipHydration: true,
+
       partialize: (state) => ({
         bookmarkedMovieIds: state.bookmarkedMovieIds,
       }),
