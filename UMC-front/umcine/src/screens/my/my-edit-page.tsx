@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 import { checkNicknameDuplicate } from "../../api/members/check-nickname-duplicate";
 import { useMyInfoQuery } from "../../hooks/use-my-info-query";
@@ -16,8 +16,8 @@ const DEFAULT_DUPLICATE_CHECK = {
 };
 
 export function MyEditPage() {
-  const [nicknameInput, setNicknameInput] = useState("");
-  const [isNicknameEdited, setIsNicknameEdited] = useState(false);
+  const [editedNickname, setEditedNickname] =
+    useState<string | null>(null);
   const [duplicateCheck, setDuplicateCheck] = useState(
     DEFAULT_DUPLICATE_CHECK
   );
@@ -26,8 +26,9 @@ export function MyEditPage() {
   const meQuery = useMyInfoQuery();
   const updateMeMutation = useUpdateMeMutation();
 
-  const nickname = nicknameInput.trim();
   const originalNickname = meQuery.data?.nickname ?? "";
+  const nicknameInput = editedNickname ?? originalNickname;
+  const nickname = nicknameInput.trim();
 
   const isNicknameValid =
     nickname.length >= 2 && nickname.length <= 12;
@@ -46,19 +47,13 @@ export function MyEditPage() {
     !duplicateCheck.isChecking &&
     !updateMeMutation.isPending;
 
-  // 서버에서 조회한 닉네임을 입력창에 반영
-  useEffect(() => {
-    if (meQuery.data?.nickname && !isNicknameEdited) {
-      setNicknameInput(meQuery.data.nickname);
-    }
-  }, [meQuery.data?.nickname, isNicknameEdited]);
+
 
   // 닉네임 입력값 변경
   const handleNicknameChange = (value: string) => {
     if (duplicateCheck.isChecking) return;
 
-    setNicknameInput(value);
-    setIsNicknameEdited(true);
+    setEditedNickname(value);
 
     // 확인한 닉네임을 변경하면 중복 확인 상태 초기화
     setDuplicateCheck(DEFAULT_DUPLICATE_CHECK);
@@ -106,8 +101,7 @@ export function MyEditPage() {
       {
         onSuccess: (response) => {
           if (response.isSuccess) {
-            setNicknameInput(response.result.nickname);
-            setIsNicknameEdited(false);
+            setEditedNickname(null);
             setDuplicateCheck(DEFAULT_DUPLICATE_CHECK);
           }
         },

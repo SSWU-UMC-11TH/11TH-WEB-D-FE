@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { getTmdbPosterUrl } from "../../utils/movies/tmdb-image";
@@ -13,16 +13,15 @@ import { searchMovies } from "../../api/movies/search-movies";
 import { BookmarkButton } from "../../components/bookmark-button";
 
 export function SearchPage() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const query = searchParams.get("query") ?? "";
 
-  const [searchText, setSearchText] = useState(query);
+  return <SearchContent key={query} query={query} />;
+}
 
-  // URL 검색어가 변경되면 입력창에도 반영
-  useEffect(() => {
-    setSearchText(query);
-  }, [query]);
+function SearchContent({ query }: { query: string }) {
+  const router = useRouter();
+  const [searchText, setSearchText] = useState(query);
 
   const normalizedQuery = query.trim();
 
