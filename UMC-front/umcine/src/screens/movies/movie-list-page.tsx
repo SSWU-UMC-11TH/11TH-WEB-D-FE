@@ -1,3 +1,6 @@
+// src/screens/movies/movie-list-page.tsx
+
+"use client";
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";

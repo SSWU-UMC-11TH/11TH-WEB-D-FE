@@ -1,7 +1,9 @@
+// src/screens/auth/login-page.tsx
 
+"use client";
 import { useState, type FormEvent } from "react";
 import { Mail, LockKeyhole } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { useLoginMutation } from "../../hooks/use-login-mutation";
 
 // 이메일 형식 검사
@@ -116,7 +118,7 @@ export function LoginPage() {
           </span>
 
           <Link
-            to="/signup"
+            href="/signup"
             className="text-[12px] font-extrabold leading-none text-[#2563EB]"
           >
             회원가입

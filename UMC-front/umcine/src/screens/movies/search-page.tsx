@@ -1,9 +1,9 @@
+// src/screens/movies/search-page.tsx
 
-import {
-  Link,
-  useNavigate,
-  useSearch,
-} from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { useEffect, useState, type SubmitEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -13,20 +13,18 @@ import { searchMovies } from "../../api/movies/search-movies";
 import { BookmarkButton } from "../../components/bookmark-button";
 
 export function SearchPage() {
-  const { query } = useSearch({ from: "/search" });
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const query = searchParams.get("query") ?? "";
 
-  const navigate = useNavigate({
-    from: "/search",
-  });
-
-  const [searchText, setSearchText] = useState(query ?? "");
+  const [searchText, setSearchText] = useState(query);
 
   // URL 검색어가 변경되면 입력창에도 반영
   useEffect(() => {
-    setSearchText(query ?? "");
+    setSearchText(query);
   }, [query]);
 
-  const normalizedQuery = query?.trim() ?? "";
+  const normalizedQuery = query.trim();
 
   // TanStack Query로 영화 검색 API 요청
   const searchQuery = useQuery({
@@ -44,11 +42,15 @@ export function SearchPage() {
 
     const nextQuery = searchText.trim();
 
-    navigate({
-      search: nextQuery
-        ? { query: nextQuery }
-        : {},
-    });
+    if (nextQuery) {
+      const params = new URLSearchParams({
+        query: nextQuery,
+      });
+
+      router.push(`/search?${params.toString()}`);
+    } else {
+      router.push("/search");
+    }
   }
 
   return (
@@ -133,7 +135,7 @@ export function SearchPage() {
 
           <div className="mb-[20px] flex items-center justify-between border-b border-[#e5e7eb] pb-[16px]">
             <h2 className="m-0 font-[Pretendard,sans-serif] text-[18px] font-bold text-[#17191e]">
-              '{query}' 검색 결과
+              &apos;{query}&apos; 검색 결과
             </h2>
 
             <p className="text-[12px] text-[#9ca3af]">
@@ -165,10 +167,7 @@ export function SearchPage() {
                     <article className="flex h-[240px] w-[620px] border-b border-[#e3e6eb] py-[20px]">
                       <div className="relative h-[190px] w-[126px] shrink-0">
                         <Link
-                          to="/movies/$movieId"
-                          params={{
-                            movieId: String(movie.id),
-                          }}
+                          href={`/movies/${movie.id}`}
                           className="block h-full w-full"
                         >
                           {posterUrl ? (
@@ -189,10 +188,7 @@ export function SearchPage() {
 
                       <div className="ml-[20px] flex flex-1 flex-col items-start">
                         <Link
-                          to="/movies/$movieId"
-                          params={{
-                            movieId: String(movie.id),
-                          }}
+                          href={`/movies/${movie.id}`}
                           className="text-[#17191e] no-underline"
                         >
                           <h3 className="m-0 font-[Pretendard,sans-serif] text-[18px] font-bold">
@@ -215,10 +211,7 @@ export function SearchPage() {
                         </p>
 
                         <Link
-                          to="/movies/$movieId"
-                          params={{
-                            movieId: String(movie.id),
-                          }}
+                          href={`/movies/${movie.id}`}
                           className="mt-[18px] font-[Pretendard,sans-serif] text-[13px] font-semibold text-[#2563eb] no-underline"
                         >
                           상세 보기 →

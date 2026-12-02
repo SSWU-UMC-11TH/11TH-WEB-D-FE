@@ -2,12 +2,14 @@
 
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+
+import { useAuthStore } from "../stores/auth-store";
 
 const ONE_MINUTE = 60 * 1000;
 
@@ -26,6 +28,11 @@ export default function Providers({
         },
       }),
   );
+
+  // 브라우저에서 인증 정보 복원
+  useEffect(() => {
+    void useAuthStore.persist.rehydrate();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -1,37 +1,34 @@
+// src/app/api-test/page.tsx
 // week5 백엔드 필수 미션 관련 테스트 파일
 
+"use client";
 
-import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useState } from "react";
 
-export const Route = createFileRoute('/api-test')({
-  component: ApiTestPage,
-})
+const BASE_URL = "http://localhost:8080";
 
-const BASE_URL = 'http://localhost:8080'
-
-function ApiTestPage() {
-  const [nickname, setNickname] = useState('noco')
-  const [email, setEmail] = useState('noco@umc.com')
-  const [memberId, setMemberId] = useState('1')
-  const [result, setResult] = useState<unknown>(null)
-  const [error, setError] = useState('')
+export default function ApiTestPage() {
+  const [nickname, setNickname] = useState("noco");
+  const [email, setEmail] = useState("noco@umc.com");
+  const [memberId, setMemberId] = useState("1");
+  const [result, setResult] = useState<unknown>(null);
+  const [error, setError] = useState("");
 
   async function request(path: string) {
-    setError('')
-    setResult(null)
+    setError("");
+    setResult(null);
 
     try {
-      const response = await fetch(`${BASE_URL}${path}`)
+      const response = await fetch(`${BASE_URL}${path}`);
 
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`)
+        throw new Error(`HTTP ${response.status}`);
       }
 
-      const data: unknown = await response.json()
-      setResult(data)
+      const data: unknown = await response.json();
+      setResult(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : '요청 실패')
+      setError(err instanceof Error ? err.message : "요청 실패");
     }
   }
 
@@ -79,8 +76,8 @@ function ApiTestPage() {
       </button>
 
       <h2>API 응답 결과</h2>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <p style={{ color: "red" }}>{error}</p>}
       <pre>{JSON.stringify(result, null, 2)}</pre>
     </main>
-  )
+  );
 }

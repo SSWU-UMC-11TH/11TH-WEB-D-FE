@@ -1,5 +1,10 @@
+// src/screens/movies/movie-detail-page.tsx
 
-import { Link, useParams } from "@tanstack/react-router";
+"use client";
+
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 
 import { getMovieDetailErrorMessage } from "../../utils/movies/get-movie-detail-error-message";
@@ -12,9 +17,7 @@ import {
 } from "../../utils/movies/tmdb-image";
 
 export function MovieDetailPage() {
-  const { movieId } = useParams({
-    from: "/movies/$movieId",
-  });
+  const { movieId } = useParams<{ movieId: string }>();
 
   const parsedMovieId = Number(movieId);
 
@@ -77,7 +80,7 @@ export function MovieDetailPage() {
 
         {/* 영화 목록으로 돌아가기 */}
         <Link
-          to="/"
+          href="/"
           className="absolute left-[80px] top-[32px] font-[Pretendard,sans-serif] text-[14px] text-white no-underline"
         >
           ← 영화 목록

@@ -1,4 +1,8 @@
+// src/screens/auth/signup-page.tsx
 
+"use client";
+
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 import { checkEmailDuplicate } from "../../api/members/check-email-duplicate";
@@ -338,12 +342,12 @@ export function SignupPage() {
             이미 계정이 있나요?
           </span>
 
-          <a
+          <Link
             href="/login"
             className="text-[12px] font-extrabold leading-none text-[#2563EB]"
           >
             로그인
-          </a>
+          </Link>
         </div>
       </form>
     </main>

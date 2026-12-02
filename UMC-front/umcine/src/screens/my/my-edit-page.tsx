@@ -1,5 +1,7 @@
 
- // src/pages/my/my-edit-page.tsx
+ // src/screens/my/my-edit-page.tsx
+
+"use client";
 
 import { useEffect, useState, type FormEvent } from "react";
 

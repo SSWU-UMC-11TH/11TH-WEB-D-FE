@@ -1,6 +1,8 @@
-// src > pages > my > my-page.tsx
+// src/screens/my/my-page.tsx
 
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { useMyInfoQuery } from "../../hooks/use-my-info-query";
 
 export function MyPage() {
@@ -16,7 +18,7 @@ export function MyPage() {
           </h1>
 
           <Link
-            to="/my/edit"
+            href="/my/edit"
             className="flex h-[42px] shrink-0 items-center justify-center rounded-[8px] bg-[#2563EB] px-4 text-[14px] font-extrabold text-white no-underline"
           >
             정보 수정
