@@ -1,11 +1,16 @@
 "use client";
-
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { getMe } from "@/api/members/me";
 import { useAuthStore } from "@/stores/auth-store";
 
 export function Header() {
+  const pathname = usePathname();
+
+  const isMovie = pathname === "/" || pathname.startsWith("/movies/");
+  const isSearch = pathname === "/search";
+  const isMyInfo = pathname === "/my-info" || pathname.startsWith("/my-info/");
   const accessToken = useAuthStore((state) => state.accessToken);
 
   const meQuery = useQuery({
@@ -16,9 +21,9 @@ export function Header() {
     retry: false,
   });
   return (
-    <div className="mx-auto flex h-[91px] w-[1440px] items-center justify-between">
+    <div className="mx-auto flex h-[91px] w-full items-center justify-between border-b border-[#E3E6EB] bg-white">
       <div className="ml-[80px] flex items-center">
-        <div className="flex h-[32px] w-[32px] items-center justify-center rounded-[10px] border-2 border-black">
+        <div className="flex h-[32px] w-[32px] items-center justify-center rounded-[8px] border-2 border-[#17191E]">
           <img src="/icons/movie-icons/movie.svg" alt="" />
         </div>
 
@@ -28,21 +33,33 @@ export function Header() {
 
         <Link
           href="/"
-          className="ml-[42px] border-b-2 border-[#17191E] text-[14px] font-bold text-[#17191E]"
+          className={`ml-[42px] text-[14px] font-bold ${
+            isMovie
+              ? "text-[#17191E] underline underline-offset-4"
+              : "text-[#606774]"
+          }`}
         >
           영화
         </Link>
 
         <Link
           href="/search"
-          className="ml-[30px] text-[14px] font-bold text-[#606774]"
+          className={`ml-[30px] text-[14px] font-bold ${
+            isSearch
+              ? "text-[#17191E] underline underline-offset-4"
+              : "text-[#606774]"
+          }`}
         >
           검색
         </Link>
 
         <Link
           href="/my-info"
-          className="ml-[30px] text-[14px] font-bold text-[#606774]"
+          className={`ml-[30px] text-[14px] font-bold ${
+            isMyInfo
+              ? "text-[#17191E] underline underline-offset-4"
+              : "text-[#606774]"
+          }`}
         >
           내 정보
         </Link>
@@ -56,7 +73,7 @@ export function Header() {
         {!accessToken ? (
           <Link
             href="/login"
-            className="ml-[10px] flex h-[42px] w-[95px] items-center justify-center rounded-[8px] bg-[#2563EB] text-[14px] font-extrabold text-white"
+            className="ml-[10px] flex h-[42px] w-[71px] items-center justify-center rounded-[8px] bg-[#2563EB] text-[14px] font-extrabold text-white"
           >
             로그인
           </Link>

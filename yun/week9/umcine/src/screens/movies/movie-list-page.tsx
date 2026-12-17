@@ -26,8 +26,10 @@ export const MovieListPage = () => {
   }));
 
   return (
-    <main className="main_wrap">
-      <h1 className="main_title">지금 인기 있는 영화</h1>
+    <main className="mx-auto w-full max-w-[1440px] px-[80px] py-[24px]">
+      <h1 className="mb-[20px] text-[38px] font-bold leading-[44px] tracking-[-1.71px]">
+        지금 인기 있는 영화
+      </h1>
 
       {moviesQuery.isPending ? (
         <p>영화 목록을 불러오는 중이에요.</p>

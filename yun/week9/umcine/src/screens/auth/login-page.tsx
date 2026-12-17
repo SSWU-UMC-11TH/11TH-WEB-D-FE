@@ -35,7 +35,11 @@ export function LoginPage() {
             <label htmlFor="login-email">이메일</label>
 
             <div className="login-input">
-              <span className="login-input-icon">✉</span>
+              <img
+                src="/icons/movie-icons/mail.svg"
+                className="login-input-icon"
+                alt=""
+              />
 
               <input
                 id="login-email"
@@ -52,7 +56,11 @@ export function LoginPage() {
             <label htmlFor="login-password">비밀번호</label>
 
             <div className="login-input">
-              <span className="login-input-icon">♙</span>
+              <img
+                src="/icons/movie-icons/lock.svg"
+                className="login-input-icon"
+                alt=""
+              />
 
               <input
                 id="login-password"
