@@ -1,4 +1,3 @@
-
 /* ================= 공통 ================= */
 
 .auth-page,
@@ -7,9 +6,9 @@
 }
 
 .auth-page {
-  min-height: 100dvh;
+  min-height: calc(100dvh - 91px);
   background-color: #f6f7f9;
-  color: #171b24;
+  color: #17191e;
   font-family: Pretendard, sans-serif;
 }
 
@@ -20,7 +19,7 @@
 
 .auth-page button,
 .auth-page input {
-  font: inherit;
+  font-family: inherit;
 }
 
 .auth-page button {
@@ -36,47 +35,52 @@
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 6px;
-  background-color: #285eeb;
+  border-radius: 8px;
+  background-color: #2563eb;
   color: white !important;
-  font-weight: 700;
+  font-weight: 800;
 }
 
-/* ================= 로그인 ================= */
+/* ================= 로그인 및 회원가입 ================= */
 
 .login-main {
-  min-height: calc(100dvh - 64px);
+  min-height: calc(100dvh - 91px);
   padding: 40px 20px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.login-form {
-  width: 370px;
+.login-form,
+.signup-form {
+  width: 430px;
   max-width: 100%;
-
   display: flex;
   flex-direction: column;
+  gap: 16px;
 }
 
-.login-form h1 {
-  margin: 0 0 18px;
-  font-size: 28px;
-  font-weight: 800;
+.login-form h1,
+.signup-form h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 41px;
+  letter-spacing: -1.53px;
 }
 
-.login-field {
+.login-field,
+.signup-field {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 16px;
 }
 
-.login-field label {
-  font-size: 12px;
-  font-weight: 700;
+.login-field label,
+.signup-field label {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 16px;
 }
 
 .login-input {
@@ -89,53 +93,115 @@
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #647084;
-  font-size: 16px;
+  width: 16px;
+  height: 16px;
 }
 
 .login-input input {
   width: 100%;
-  height: 43px;
-  padding: 0 14px 0 38px;
-
-  border: 1px solid #e0e3e9;
-  border-radius: 6px;
-  outline-color: #285eeb;
+  height: 49px;
+  padding: 0 14px 0 34px;
+  border: 1px solid #e3e6eb;
+  border-radius: 8px;
+  outline-color: #2563eb;
   background-color: white;
-
-  font-size: 13px;
+  font-size: 14px;
 }
 
-.login-input input::placeholder {
-  color: #939ba8;
+.login-input input::placeholder,
+.signup-input input::placeholder {
+  color: #969da8;
 }
 
-.login-submit {
+.login-submit,
+.signup-submit {
   width: 100%;
-  height: 41px;
-  font-size: 13px;
+  height: 48px;
+  font-size: 14px;
+  font-weight: 800;
 }
 
-.login-submit:disabled {
+.login-submit:disabled,
+.signup-submit:disabled {
   opacity: 0.55;
 }
 
 .signup-link {
-  margin: 18px 0 0;
+  margin: 5px 0 0;
   text-align: center;
-  font-size: 12px;
-  color: #89909d;
+  font-size: 13px;
+  color: #606774;
 }
 
 .signup-link a {
-  color: #285eeb;
-  font-weight: 700;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .auth-notice {
   margin-top: 12px;
-  color: #285eeb;
+  color: #2563eb;
   font-size: 12px;
+}
+
+/* ================= 회원가입 ================= */
+
+.signup-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 49px;
+  padding: 0 13px;
+  border: 1px solid #e3e6eb;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.signup-input:focus-within {
+  border-color: #2563eb;
+}
+
+.signup-input input {
+  flex: 1;
+  min-width: 0;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #17191e;
+}
+
+.signup-input button {
+  flex-shrink: 0;
+  border: none;
+  background-color: transparent;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.signup-input button:disabled {
+  opacity: 0.5;
+}
+
+.signup-help {
+  margin: -4px 0 0;
+  font-size: 11px;
+  line-height: 13px;
+  color: #969da8;
+}
+
+.signup-error {
+  margin: -4px 0 0;
+  font-size: 11px;
+  color: #e23e3e;
+}
+
+.signup-form .signup-link {
+  margin-top: 0;
 }
 
 /* ================= 내 정보 조회 ================= */
@@ -549,5 +615,259 @@
 
   .withdraw-box {
     margin-top: 40px;
+  }
+}
+
+.auth-main {
+  width: calc(100% - 160px);
+  margin: 0 auto;
+}
+
+.auth-title-row {
+  padding: 24px 0 28px;
+  border-bottom: 1px solid #e3e6eb;
+}
+
+.auth-title-row h1 {
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -1.24px;
+}
+
+.auth-page .auth-top-button {
+  height: 42px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.profile-section {
+  padding: 12px 0;
+  border-bottom: 1px solid #e3e6eb;
+}
+
+.profile-section h2,
+.favorites-section h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.profile-row {
+  gap: 28px;
+  min-height: 82px;
+}
+
+.profile-avatar {
+  width: 82px;
+  height: 82px;
+  background-color: #e3e6eb;
+  font-size: 40px;
+}
+
+.profile-detail {
+  min-width: 0;
+  flex: 0 1 366px;
+  gap: 6px;
+}
+
+.profile-detail span {
+  color: #969da8;
+  font-size: 11px;
+}
+
+.profile-detail strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 즐겨찾기 */
+.favorites-section {
+  padding-top: 28px;
+}
+
+.favorite-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+
+.movie-poster {
+  aspect-ratio: 242 / 274;
+  border-radius: 10px;
+}
+
+.movie-card h3 {
+  margin: 9px 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.movie-card p {
+  color: #969da8;
+  font-size: 12px;
+}
+
+.movie-pagination {
+  margin: 36px 0 50px;
+  gap: 12px;
+}
+
+.auth-page .movie-pagination button {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+}
+
+.movie-pagination span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 7px;
+  background-color: #17191e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.edit-main,
+.edit-form {
+  min-height: calc(100dvh - 91px);
+}
+
+.edit-title-row {
+  align-items: center;
+  border-bottom: none;
+  padding: 24px 0 32px;
+}
+
+.edit-title-row p {
+  margin-top: 9px;
+  color: #606774;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.edit-content {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding-top: 0;
+  margin-bottom: 32px;
+}
+
+/* 프로필 이미지 */
+.avatar-editor {
+  padding-top: 20px;
+  gap: 4px;
+}
+
+.edit-avatar {
+  width: 82px;
+  height: 82px;
+}
+
+.avatar-edit-icon {
+  right: 0;
+  bottom: 0;
+  border: 2px solid #17191e;
+  background-color: #e3e6eb;
+}
+
+.avatar-editor strong {
+  margin-top: 0;
+  font-size: 15px;
+}
+
+.avatar-editor small {
+  margin-top: 0;
+  color: #969da8;
+  font-size: 11px;
+}
+
+/* 닉네임 및 이메일 */
+.edit-fields label {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.edit-fields > input,
+.nickname-input {
+  height: 48px;
+  border: 1px solid #e3e6eb;
+  border-radius: 8px;
+}
+
+.auth-page .edit-fields input {
+  padding: 0 15px;
+  font-size: 14px;
+}
+
+.edit-fields > input[readonly] {
+  color: #17191e;
+}
+
+.auth-page .nickname-input button {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* 회원 탈퇴 */
+.withdraw-box {
+  margin-bottom: 28px;
+  padding: 20px;
+  border: 1px solid #d92d20;
+  border-radius: 10px;
+  background-color: #d92d201a;
+}
+
+.withdraw-box strong {
+  color: #d92d20;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.withdraw-box p {
+  margin-top: 4px;
+  color: #d92d20;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.auth-page .withdraw-box button {
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid #d92d20;
+  border-radius: 8px;
+  color: #d92d20;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .auth-main {
+    width: calc(100% - 32px);
+  }
+
+  .profile-detail {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .favorite-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .edit-content {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .withdraw-box {
+    margin-top: auto;
   }
 }

@@ -1,5 +1,5 @@
 "use client";
-
+import { Footer } from "@/components/layout/footer";
 import { useState } from "react";
 import Link from "next/link";
 import { getProfile } from "./profile-storage";
@@ -123,9 +123,7 @@ export function MyInfoPage() {
         </section>
       </main>
 
-      <footer className="auth-footer">
-        This product uses the TMDB API but is not endorsed or certified by TMDB.
-      </footer>
+      <Footer />
     </div>
   );
 }
