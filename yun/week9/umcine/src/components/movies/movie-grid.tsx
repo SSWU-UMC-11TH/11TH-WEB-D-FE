@@ -8,7 +8,7 @@ interface MovieGridProps {
 
 const MovieGrid = ({ movies, onToggleBookmark }: MovieGridProps) => {
     return (
-        <section className="grid w-full grid-cols-[repeat(5,minmax(241px,1fr))] gap-x-[18px] gap-y-[20px]">
+        <section className="grid w-full grid-cols-5 gap-x-[18px] gap-y-[20px]">
             {movies.map((movie) => (
                 <MovieCard
                     key={movie.id}

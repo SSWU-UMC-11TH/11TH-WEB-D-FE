@@ -14,8 +14,8 @@ const MovieCard = ({ movie, onToggleBookmark }: MovieCardProps) => {
   const posterUrl = getTmdbPosterUrl(movie.poster_path);
 
   return (
-    <article className="w-[241px]">
-      <div className="relative w-[241px] aspect-[241/274] overflow-hidden rounded-[8px]">
+    <article className="w-full min-w-0">
+      <div className="relative w-full aspect-[241/274] overflow-hidden rounded-[10px]">
         <Link href={`/movies/${movie.id}`} className="block h-full w-full">
           {posterUrl ? (
             <img
@@ -32,7 +32,7 @@ const MovieCard = ({ movie, onToggleBookmark }: MovieCardProps) => {
 
         <button
           className={cn(
-            "absolute top-[7.5px] right-[6px] flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-[8px] p-0",
+            "absolute top-[10px] right-[10px] flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-[8px] p-0",
             movie.isBookmarked
               ? "border-0 bg-[#2563EB]"
               : "border border-white bg-[#17191E]",
@@ -54,11 +54,11 @@ const MovieCard = ({ movie, onToggleBookmark }: MovieCardProps) => {
         </button>
       </div>
 
-      <h2 className="mt-[10px] mb-[2px] overflow-hidden text-ellipsis whitespace-nowrap text-[14px] font-extrabold leading-[1.4]">
+      <h2 className="mt-[9px] mb-[4px] truncate text-[14px] font-extrabold leading-[17px] text-[#17191E]">
         {movie.title}
       </h2>
 
-      <p className="m-0 text-[12px] font-normal leading-[1.4] text-[#969DA8]">
+      <p className="m-0 text-[12px] font-normal leading-[14px] text-[#969DA8]">
         {movie.release_date}
       </p>
     </article>
